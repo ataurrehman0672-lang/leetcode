@@ -5,18 +5,40 @@ void dfs(vector<vector<char>>& grid, vector<vector<char>>& vis, int i, int j, in
     vis[i][j]=1;
      int dx[] = {-1, 1, 0, 0};
         int dy[] = {0, 0, -1, 1};
-        for(int k=0;k<4;k++){
-        int  x=i+dx[k];
+        queue<pair<int,int>>q;
+        q.push({i,j});
 
-            int  y=j+dy[k];
+        while(!q.empty()){
+          
 
-            if(x >= 0 && y >= 0 && x < n && y < m){
-                if(grid[x][y]=='1' && vis[x][y]==0){
-                    dfs(grid,vis,x,y,n,m);
-                }
+            int x=q.front().first;
+            int y=q.front().second;
+              q.pop();
+             for(int k=0;k<4;k++){
 
+            int newi=x+dx[k];
+            int newj=y+dy[k];
+
+
+            if(newi>=0 && newi<n && newj>=0 && newj<m && grid[newi][newj]=='1' && vis[newi][newj]==0){
+                vis[newi][newj]=1;
+                q.push({newi,newj});
+
+             
             }
+
+             }
+
+
+
+
+
+
+
+
         }
+        
+
 
 
 }
