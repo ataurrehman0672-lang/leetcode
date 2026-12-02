@@ -1,18 +1,19 @@
 class Solution {
 public:
-    int lengthOfLIS(vector<int>& nums) {
-        int ans=0;
-        int n=nums.size();
-        vector<int>dp(n,1);
-        for(int i=0;i<n;i++){
-            for(int p=0;p<i;p++){
-                if(nums[i]>nums[p]){
-                    dp[i]=max(dp[i],1+dp[p]);
-                }
-            }
-            ans=max(dp[i],ans);
 
+    int lengthOfLIS(vector<int>& nums) {
+        vector<int>lis;
+        int n=nums.size();
+        for(int i=0;i<n;i++){
+            if(lis.empty() || nums[i]>lis.back()){
+                lis.push_back(nums[i]);
+            }
+            else{
+                int idx=lower_bound(lis.begin(),lis.end(),nums[i])-lis.begin();
+                lis[idx]=nums[i];
+            }
         }
-        return ans;
+        return lis.size();
+        
     }
 };
