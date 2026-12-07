@@ -1,46 +1,46 @@
 class Solution {
 public:
-    int ladderLength(string beginword, string endword, vector<string>& wordList) {
-     unordered_set<string> st(wordList.begin(), wordList.end());
-       if(st.find(endword)==st.end()) return  0;
-       queue<pair<string,int>>q;
-       q.push({beginword,1});
-       st.erase(beginword);
-       while(!q.empty()){
-        string word=q.front().first;
-        int step=q.front().second;
-        q.pop();
-        if(word==endword) return step;
+    int ladderLength(string beginword, string endword, vector<string>& wordlist) {
+        unordered_set<string>st(wordlist.begin(),wordlist.end());
+        if(st.find(endword)==st.end()) return 0;
+        queue<pair<string,int>>q;
+        q.push({beginword,1});
 
-    for(int i=0;i<word.size();i++){
-        char ori=word[i];
-        for(char ch='a';ch<='z';ch++){
-            word[i]=ch;
+        while(!q.empty()){
+            string word=q.front().first;
+            int step=q.front().second;
+            q.pop();
 
-            if(st.find(word)!=st.end()){
-                st.erase(word);
-                q.push({word,step+1});
+            if(word==endword) return step;
+
+      
+            for(int i=0;i<word.size();i++){
+char ori=word[i];
+                for(char j='a';j<='z';j++){
+                    word[i]=j;
+
+                    if(st.find(word)!=st.end()){
+                        q.push({word,step+1});
+                        st.erase(word);
+                    }
+
+
+
+                }
+                word[i]=ori;
+
+
             }
 
+
+
+
+
+
+
+
+
         }
-        word[i]=ori;
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-       }
-       return 0;
-        
+        return 0;
     }
 };
