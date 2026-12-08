@@ -6,10 +6,7 @@ int fxn(string& word1, string& word2, int i, int j){
     if(i<0){
         return j+1;
     }
-    if(j<0){
-        return i+1;
-
-    }
+  if(j<0) return i+1;
 if(dp[i][j]!=-1) return dp[i][j];
     if(word1[i]==word2[j]){
         return fxn(word1,word2,i-1,j-1);
