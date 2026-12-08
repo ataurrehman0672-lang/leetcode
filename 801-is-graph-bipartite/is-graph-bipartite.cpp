@@ -8,7 +8,7 @@ public:
 for(int i=0;i<n;i++){
     if(color[i]==-1){
         q.push(i);
-        color[i]=1;
+     
         while(!q.empty()){
 
             int u=q.front();
