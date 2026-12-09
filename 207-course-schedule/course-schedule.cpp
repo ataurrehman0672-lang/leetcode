@@ -4,8 +4,8 @@ public:
         vector<int>indeg(num,0);
         vector<vector<int>>adj(num);
         for(int i=0;i<pre.size();i++){
-            int v=pre[i][0];
-            int u=pre[i][1];
+            int u=pre[i][0];
+            int v=pre[i][1];
             adj[u].push_back(v);
         }
         for(int i=0;i<num;i++){
@@ -46,7 +46,7 @@ public:
          }
 
         
-        
+
         for(int i=0;i<num;i++){
             if(indeg[i]!=0) return false;
         }
